@@ -108,10 +108,6 @@ label "$build"  dev    build
 label "$agent"  agent  claude
 label "$codex"  agent  codex
 
-# Show each pane's label on its top border, in this window only.
-tmux set -w -t "=$session:code" pane-border-status top \; \
-  set -w -t "=$session:code" pane-border-format ' #{@label} '
-
 tmux send-keys -t "$viewer" yazi Enter
 tmux send-keys -t "$agent"  claude Enter
 tmux send-keys -t "$codex"  codex Enter
