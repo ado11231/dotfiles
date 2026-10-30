@@ -1,0 +1,17 @@
+# ~/.config/yazi/yazi.toml
+# Enter opens code in nvim and markdown rendered in glow (q returns to yazi).
+
+[mgr]
+ratio = [0, 2, 3] # no parent column; file list + preview fit the narrow pane
+
+[opener]
+# DEV_VIEWER makes nvim skip its explorer + terminal panel layout.
+edit     = [{ run = 'DEV_VIEWER=1 nvim %s', block = true, desc = "nvim" }]
+markdown = [{ run = 'glow -p %s', block = true, desc = "glow" }]
+
+[open]
+prepend_rules = [
+  { url = "*.md", use = ["markdown", "edit"] },
+  { mime = "text/*", use = "edit" },
+  { mime = "application/{json,javascript,x-sh,toml,yaml,xml}", use = "edit" },
+]

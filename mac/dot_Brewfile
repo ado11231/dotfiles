@@ -29,6 +29,8 @@ brew "fd"
 brew "ffmpeg"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# Render markdown on the CLI
+brew "glow"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
@@ -67,6 +69,8 @@ brew "tree-sitter-cli"
 brew "tree"
 # Your CLI home video recorder
 brew "vhs"
+# Terminal file manager (dev workspace viewer)
+brew "yazi"
 # Feature-rich command-line audio/video downloader
 brew "yt-dlp"
 # Shell extension to navigate your filesystem faster

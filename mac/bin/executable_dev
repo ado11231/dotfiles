@@ -3,11 +3,18 @@
 #
 # Open a project in a tmux session with the same layout every single time:
 #
-#   ┌──────────────────────────────┬───────────────┐
-#   │                              │  shell        │
-#   │   main            (70%)      ├───────────────┤
-#   │                              │  shell        │
-#   └──────────────────────────────┴───────────────┘
+#   ┌───────────────────┬──────────┬───────────────────┐
+#   │ files    (yazi)   │ server   │ claude            │
+#   │                   │   ⇄      │   ⇄               │
+#   │ 40%               │ build    │ codex       40%   │
+#   │                   │ 20%      │                   │
+#   └───────────────────┴──────────┴───────────────────┘
+#
+#   Option+Q   swap the middle pane   (server ⇄ build)
+#   Option+E   swap the right pane    (claude ⇄ codex)
+#   prefix+z   zoom the current pane  (e.g. to read code full screen)
+#
+# The pane that's swapped out keeps running in a hidden "stash" window.
 #
 # Run it again for the same project and it just reattaches to what's already
 # running -- it never rebuilds a session that exists, so nothing is lost.
@@ -15,11 +22,36 @@
 # Usage:
 #   dev                 # current directory
 #   dev ~/Documents/Cursor/marketing-kit
+#   dev swap dev|agent  # what Option+Q / Option+E run
 set -euo pipefail
 
-# --- Layout knobs. Edit these two numbers to reshape every project at once. ---
-RIGHT_COLUMN_WIDTH=30   # % of screen width for the terminal column
-RIGHT_TOP_HEIGHT=50     # % of that column's height for the top terminal
+# --- Layout knobs. Edit these to reshape every project at once. ---
+VIEWER=40   # % of screen width for the file viewer (left)
+DEV=20      # % for the dev/build terminal (middle); the agent gets the rest
+
+# --- dev swap <slot>: trade the visible pane for its stashed twin ---
+if [ "${1:-}" = swap ]; then
+  slot=${2:?usage: dev swap dev|agent}
+  session=$(tmux display -p '#{session_name}')
+  shown='' hidden='' active=0
+  while read -r window pane is_active pane_slot; do
+    [ "$pane_slot" = "$slot" ] || continue
+    if [ "$window" = stash ]; then
+      hidden=$pane
+    else
+      shown=$pane active=$is_active
+    fi
+  done < <(tmux list-panes -s -t "=$session" \
+    -F '#{window_name} #{pane_id} #{pane_active} #{@slot}')
+
+  if [ -z "$shown" ] || [ -z "$hidden" ]; then
+    tmux display "no '$slot' panes to swap (not a dev session?)"
+    exit 0
+  fi
+  tmux swap-pane -d -s "$hidden" -t "$shown"
+  [ "$active" = 1 ] && tmux select-pane -t "$hidden"
+  exit 0
+fi
 
 dir=$(cd "${1:-.}" && pwd)
 
@@ -49,20 +81,41 @@ elif [ -t 1 ]; then
   cols=$(tput cols) rows=$(tput lines)
 fi
 
+# Each pane starts a shell and types its program into it, so quitting the
+# program leaves a usable shell instead of closing the pane.
 tmux new-session -d -s "$session" -c "$dir" -n code -x "$cols" -y "$rows"
 
 # Address panes by their unique id (%3, %4 ...) rather than index. Ids are
 # stable and unaffected by pane-base-index, so this can't drift out of sync
 # with tmux.conf.
-main=$(tmux list-panes -t "=$session:code" -F '#{pane_id}' | head -1)
+viewer=$(tmux list-panes -t "=$session:code" -F '#{pane_id}' | head -1)
 
-top_right=$(tmux split-window -h -t "$main" -c "$dir" \
-  -l "${RIGHT_COLUMN_WIDTH}%" -P -F '#{pane_id}')
+# Split off the right 60%, then give the agent its share of that.
+server=$(tmux split-window -h -t "$viewer" -c "$dir" \
+  -l "$((100 - VIEWER))%" -P -F '#{pane_id}')
+agent=$(tmux split-window -h -t "$server" -c "$dir" \
+  -l "$(( (100 - VIEWER - DEV) * 100 / (100 - VIEWER) ))%" -P -F '#{pane_id}')
 
-tmux split-window -v -t "$top_right" -c "$dir" \
-  -l "${RIGHT_TOP_HEIGHT}%" >/dev/null
+# The stash window holds the swapped-out twin of each slot.
+build=$(tmux new-window -d -n stash -t "=$session:" -c "$dir" -P -F '#{pane_id}')
+codex=$(tmux split-window -h -t "$build" -c "$dir" -P -F '#{pane_id}')
 
-tmux select-pane -t "$main"
+label() { tmux set -p -t "$1" @slot "$2" \; set -p -t "$1" @label "$3"; }
+label "$viewer" viewer files
+label "$server" dev    server
+label "$build"  dev    build
+label "$agent"  agent  claude
+label "$codex"  agent  codex
+
+# Show each pane's label on its top border, in this window only.
+tmux set -w -t "=$session:code" pane-border-status top \; \
+  set -w -t "=$session:code" pane-border-format ' #{@label} '
+
+tmux send-keys -t "$viewer" yazi Enter
+tmux send-keys -t "$agent"  claude Enter
+tmux send-keys -t "$codex"  codex Enter
+
+tmux select-pane -t "$agent"
 
 if [ -n "${TMUX:-}" ]; then
   exec tmux switch-client -t "=$session"
