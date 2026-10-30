@@ -3,15 +3,16 @@
 #
 # Open a project in a tmux session with the same layout every single time:
 #
-#   ┌───────────────────┬──────────┬───────────────────┐
-#   │ files    (yazi)   │ server   │ claude            │
-#   │                   │   ⇄      │   ⇄               │
-#   │ 40%               │ build    │ codex       40%   │
-#   │                   │ 20%      │                   │
-#   └───────────────────┴──────────┴───────────────────┘
+#   ┌───────────────────┬──────────────────────────────┐
+#   │ files    (yazi)   │ claude ⇄ codex               │
+#   │                   │                              │
+#   │ 40%               │                         60%  │
+#   │                   ├──────────────────────────────┤
+#   │                   │ server ⇄ build      (small)  │
+#   └───────────────────┴──────────────────────────────┘
 #
-#   Option+Q   swap the middle pane   (server ⇄ build)
-#   Option+E   swap the right pane    (claude ⇄ codex)
+#   Option+Q   swap the bottom pane   (server ⇄ build)
+#   Option+E   swap the agent pane    (claude ⇄ codex)
 #   prefix+z   zoom the current pane  (e.g. to read code full screen)
 #
 # The pane that's swapped out keeps running in a hidden "stash" window.
@@ -27,7 +28,7 @@ set -euo pipefail
 
 # --- Layout knobs. Edit these to reshape every project at once. ---
 VIEWER=40   # % of screen width for the file viewer (left)
-DEV=20      # % for the dev/build terminal (middle); the agent gets the rest
+DEV=15      # % of the right column's height for the dev server pane (bottom)
 
 # --- dev swap <slot>: trade the visible pane for its stashed twin ---
 if [ "${1:-}" = swap ]; then
@@ -90,11 +91,11 @@ tmux new-session -d -s "$session" -c "$dir" -n code -x "$cols" -y "$rows"
 # with tmux.conf.
 viewer=$(tmux list-panes -t "=$session:code" -F '#{pane_id}' | head -1)
 
-# Split off the right 60%, then give the agent its share of that.
-server=$(tmux split-window -h -t "$viewer" -c "$dir" \
+# Split off the right column for the agent, then a small strip under it.
+agent=$(tmux split-window -h -t "$viewer" -c "$dir" \
   -l "$((100 - VIEWER))%" -P -F '#{pane_id}')
-agent=$(tmux split-window -h -t "$server" -c "$dir" \
-  -l "$(( (100 - VIEWER - DEV) * 100 / (100 - VIEWER) ))%" -P -F '#{pane_id}')
+server=$(tmux split-window -v -t "$agent" -c "$dir" \
+  -l "$DEV%" -P -F '#{pane_id}')
 
 # The stash window holds the swapped-out twin of each slot.
 build=$(tmux new-window -d -n stash -t "=$session:" -c "$dir" -P -F '#{pane_id}')
