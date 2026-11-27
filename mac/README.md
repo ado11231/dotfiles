@@ -15,8 +15,7 @@
 
 ### terminal
 
-- [kitty](https://sw.kovidgoyal.net/kitty/) — JetBrainsMono Nerd Font, TokyoNight Day/Night following the system appearance
-- [tmux](https://github.com/tmux/tmux) — `ctrl+hjkl` panes, lazygit and scratch popups, TokyoNight status line
-- `dev` — opens a project in a three-pane tmux session
+- [kitty](https://sw.kovidgoyal.net/kitty/) — JetBrainsMono Nerd Font, Nord / TokyoNight Day following the system appearance
+- [Warp](https://www.warp.dev) — main terminal (settings sync through the Warp account)
 
 Install and update steps: [SETUP.md](SETUP.md)

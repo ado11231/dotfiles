@@ -1,3 +1,2 @@
-# ~/.zshenv -- read by every zsh, including scripts. Keep it tiny.
-
-. "$HOME/.cargo/env"
+# Every zsh, including scripts
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"

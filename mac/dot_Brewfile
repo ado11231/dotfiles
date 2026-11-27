@@ -9,6 +9,8 @@ brew "bat"
 brew "bats-core"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
+# Tool for building final distributable artifacts and uploading them to an archive
+brew "cargo-dist"
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
 # Cross-platform make
@@ -29,12 +31,12 @@ brew "fd"
 brew "ffmpeg"
 # Command-line fuzzy finder written in Go
 brew "fzf"
-# Render markdown on the CLI
-brew "glow"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
 brew "git"
+# Render markdown on the CLI
+brew "glow"
 # GNU Privacy Guard (OpenPGP)
 brew "gnupg"
 # Install and debug iPhone apps from the command-line
@@ -43,12 +45,14 @@ brew "ios-deploy"
 brew "lazygit"
 # Next-gen compiler infrastructure
 brew "llvm"
-# Ambitious Vim-fork focused on extensibility and agility
-brew "neovim"
 # Polyglot runtime manager (asdf rust clone)
 brew "mise"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
 # Small build system for use with gyp or CMake
 brew "ninja"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.11"
 # Interpreted, interactive, object-oriented programming language
@@ -61,21 +65,17 @@ brew "ripgrep"
 brew "shellcheck"
 # Cross-shell prompt for astronauts
 brew "starship"
-# Terminal multiplexer
-brew "tmux"
-# Parser generator tool (builds nvim-treesitter parsers)
-brew "tree-sitter-cli"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Parser generator tool
+brew "tree-sitter-cli"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
 # Your CLI home video recorder
 brew "vhs"
-# Terminal file manager (dev workspace viewer)
-brew "yazi"
-# Feature-rich command-line audio/video downloader
-brew "yt-dlp"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# Fish shell like fast/unobtrusive autosuggestions for zsh
+# Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
@@ -98,6 +98,8 @@ vscode "anthropic.claude-code"
 vscode "azemoh.one-monokai"
 vscode "expo.vscode-expo-tools"
 vscode "formulahendry.code-runner"
+vscode "github.vscode-github-actions"
+vscode "llvm-vs-code-extensions.lldb-dap"
 vscode "llvm-vs-code-extensions.vscode-clangd"
 vscode "ms-azuretools.vscode-containers"
 vscode "ms-azuretools.vscode-docker"
@@ -114,16 +116,18 @@ vscode "ms-vsliveshare.vsliveshare"
 vscode "msjsdiag.vscode-react-native"
 vscode "redhat.vscode-yaml"
 vscode "rust-lang.rust-analyzer"
+vscode "swiftlang.swift-vscode"
+vscode "tomoki1207.pdf"
 vscode "usernamehw.errorlens"
 vscode "vadimcn.vscode-lldb"
 vscode "vscode-icons-team.vscode-icons"
 vscode "zhuangtongfa.material-theme"
+cargo "ally-cli"
+cargo "neet"
 cargo "rustlings"
-cargo "slingshot-cli"
+cargo "touchgrass"
+cargo "whylag"
 npm "@anthropic-ai/claude-code"
-npm "@google/gemini-cli"
-npm "agenttracker"
-npm "ccplus"
 npm "eas-cli"
 npm "pnpm"
 npm "vercel"

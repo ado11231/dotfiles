@@ -1,42 +1,36 @@
-# ~/.zshrc
-
-# --- PATH ---
-typeset -U path   # no duplicates
+# PATH
+typeset -U path
 path=(
   $HOME/bin
   $HOME/.local/bin
   $HOME/.npm-global/bin
-  $HOME/.opencode/bin
   $path
 )
 
-export EDITOR=nvim
+export EDITOR='code --wait'
+export NPM_CONFIG_PREFIX=$HOME/.npm-global   # global npm packages survive node upgrades
 export JAVA_HOME=$(/usr/libexec/java_home 2>/dev/null)
 
-# --- History ---
+# History
 HISTSIZE=50000
 SAVEHIST=50000
 setopt share_history hist_ignore_all_dups hist_ignore_space
 
-# --- Completion ---
+# Completion
 autoload -Uz compinit && compinit
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'   # case-insensitive
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
-# --- Tools ---
+# Tools
 eval "$(mise activate zsh)"
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 source <(fzf --zsh)
 
-# --- Window title ---
-_set_title() { print -Pn '\e]2;ado\a' }
-precmd_functions+=(_set_title)
-preexec_functions+=(_set_title)
-
-# --- Aliases ---
+# Aliases
 alias ls='eza --group-directories-first'
 alias ll='eza -la --group-directories-first'
+alias get_idf='. $HOME/esp/esp-idf/export.sh'
 
-# --- Plugins (syntax-highlighting must be last) ---
+# Plugins (syntax-highlighting last)
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

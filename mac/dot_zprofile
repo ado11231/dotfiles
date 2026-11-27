@@ -1,4 +1,2 @@
-# ~/.zprofile -- login shells only. Keep this to environment that GUI apps and
-# every shell should inherit; interactive setup lives in ~/.zshrc.
-
+# Login shells
 eval "$(/opt/homebrew/bin/brew shellenv zsh)"

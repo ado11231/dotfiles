@@ -1,4 +1,4 @@
-# ~/.config/starship.toml -- prompt. Icons need a Nerd Font (kitty uses JetBrainsMono Nerd Font).
+# Icons need a Nerd Font
 
 add_newline = false
 line_break.disabled = true
@@ -14,7 +14,7 @@ read_only = " 󰌾"
 format = "[took $duration]($style) "
 style = "dimmed white"
 
-# --- Icons ---
+# Icons
 [git_branch]
 symbol = " "
 

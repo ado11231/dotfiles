@@ -10,7 +10,6 @@ dot_zprofile            → ~/.zprofile    Homebrew
 dot_zshrc               → ~/.zshrc       PATH, history, completion, tools, plugins
 dot_gitconfig           → ~/.gitconfig
 dot_Brewfile            → ~/.Brewfile    formulae, casks, VS Code extensions, cargo/npm globals
-bin/executable_dev      → ~/bin/dev      tmux project launcher
 private_dot_config/     → ~/.config
   gh/config.yml           GitHub CLI
   git/ignore              global gitignore
@@ -18,7 +17,6 @@ private_dot_config/     → ~/.config
   macos/defaults.sh       Dock and Finder settings (run by hand)
   mise/config.toml        default runtime versions
   starship.toml           prompt
-  tmux/tmux.conf          tmux
 ```
 
 ### install
@@ -35,13 +33,24 @@ mkdir -p ~/.config/chezmoi
 echo 'sourceDir = "~/.local/share/chezmoi/mac"' > ~/.config/chezmoi/chezmoi.toml
 chezmoi apply
 
-# packages, runtimes, macOS settings
-brew bundle --global
-mise install
+# Rust (rustup is not in the Brewfile)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+
+# open a new terminal, then: packages, runtimes, macOS settings
+brew bundle --global        # cargo/npm entries may fail on this first run
+mise install                # node 24 + python 3.12.7
+brew bundle --global        # second run installs the cargo/npm globals
 bash ~/.config/macos/defaults.sh
 ```
 
 Open a new terminal afterwards.
+
+### not in this repo (copy by hand)
+
+- `~/.ssh` keys, or make new ones and add them to GitHub
+- `~/.npmrc` (has an npm auth token), or run `npm login`
+- `gh auth login`, `doppler login`, `tailscale up`
+- `~/esp/esp-idf` for the `get_idf` alias
 
 ### updating
 
