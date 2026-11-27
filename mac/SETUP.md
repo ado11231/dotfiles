@@ -38,7 +38,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-mod
 
 # open a new terminal, then: packages, runtimes, macOS settings
 brew bundle --global        # cargo/npm entries may fail on this first run
-mise install                # node 24 + python 3.12.7
+mise install                # node 24 + python 3.13
 brew bundle --global        # second run installs the cargo/npm globals
 bash ~/.config/macos/defaults.sh
 ```
